@@ -13,6 +13,13 @@
 ##  - Triggers (manual dispatch only, main ref only).
 ##  - The reusable workflow ref / inputs.
 ## If you modify this file, re-validate these invariants (and those in rainix).
+##
+## TARGET PROJECT: production deploys from main go to the V7 Vercel project,
+## whose ID comes from the `VERCEL_PROJECT_ID_V7` repository secret. Until an
+## admin creates that secret the deploy fails (the Vercel CLI refuses an empty
+## project ID); do not add a fallback to another project's secret.
+## v6.raindex.finance is deployed from the `v6` branch to the V6 Vercel project
+## (`VERCEL_PROJECT_ID_V6`), never from main.
 name: GitHub Actions Vercel Production Deployment
 # Manual so front-end changes ship only once the contracts they call are deployed.
 on:
@@ -29,7 +36,7 @@ jobs:
     secrets:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_V6 }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_V7 }}
       WALLETCONNECT_PROJECT_ID: ${{ secrets.WALLETCONNECT_PROJECT_ID }}
       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
