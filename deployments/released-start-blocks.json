@@ -93,5 +93,10 @@
     "deployedAddress": "0x91b95120D085Aa99C05167f3767eB63460c1dCaC",
     "network": "robinhood",
     "startBlock": 98870822
+  },
+  {
+    "deployedAddress": "0x91b95120D085Aa99C05167f3767eB63460c1dCaC",
+    "network": "zerog",
+    "startBlock": 52122271
   }
 ]
