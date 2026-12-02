@@ -44,11 +44,10 @@ changed artifacts or `git-clean` drifts red. Nothing is deployed.
    dispatch deploys every declared network. **Never run two deploys
    concurrently** — they share one deployer EOA and race the nonce; serialize
    dispatches. A `completed/failure` run still deployed if the log has
-   `ONCHAIN EXECUTION COMPLETE & SUCCESSFUL` (only `--verify` failed). **0G:**
-   `0_1_16`–`0_1_18` are not required on `zerog`, but every release cut after
-   `LAST_RELEASE_BEFORE_ZEROG` (`0_1_18`) is. Before the first such cut,
-   dispatch every bare suite key, unchanged suites too, or the tag's fork suite
-   fails on `zerog`.
+   `ONCHAIN EXECUTION COMPLETE & SUCCESSFUL` (only `--verify` failed). Every
+   released suite is required on every supported network: when a network joins
+   the catalogue, dispatch every released suite key (idempotent) before CI's
+   verify test can pass.
 2. One PR: bump `foundry.toml [external.package].version`, run
    `forge script ./script/Build.sol --sig 'cutRelease()'` (freezes `candidate/`
    as `src/generated/<tag>/`), and if RaindexV7 moved run

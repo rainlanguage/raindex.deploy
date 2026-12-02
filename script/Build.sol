@@ -184,9 +184,7 @@ contract Build is BuildScript, RaindexDeploySuites {
     /// new deployment is a one-line diff.
     function buildDeploymentsJson() internal {
         RaindexDeployment[] memory records = LibRaindexDeploymentsRecord.deployments(
-            vm,
-            narrowReleasedNetworks(LibRaindexV6Released.releasedSuites()),
-            narrowReleasedNetworks(LibRaindexV7Released.releasedSuites())
+            vm, LibRaindexV6Released.releasedSuites(), LibRaindexV7Released.releasedSuites()
         );
         string memory rows = "";
         for (uint256 i = 0; i < records.length; i++) {

@@ -46,6 +46,7 @@ ETH_RPC="${ETHEREUM_RPC_URL:-https://eth.drpc.org}"
 # search needs an archive endpoint.
 HYPEREVM_RPC="${HYPEREVM_RPC_URL:-https://hyperliquid.drpc.org}"
 ROBINHOOD_RPC="${ROBINHOOD_RPC_URL:-https://rpc.mainnet.chain.robinhood.com}"
+ZEROG_RPC="${ZEROG_RPC_URL:-https://evmrpc.0g.ai}"
 
 ADDR=$(grep -aoE 'DEPLOYED_ADDRESS = address\(0x[0-9a-fA-F]{40}' "$PTR" | grep -aoE '0x[0-9a-fA-F]{40}')
 [ -n "$ADDR" ] || { echo "could not read RAINDEX_DEPLOYED_ADDRESS from $PTR" >&2; exit 1; }
@@ -126,7 +127,8 @@ STARTBLOCK bsc $(find_deploy_block "$BSC_RPC" "$ADDR")
 STARTBLOCK base_sepolia $(find_deploy_block "$BASE_SEPOLIA_RPC" "$ADDR")
 STARTBLOCK ethereum $(find_deploy_block "$ETH_RPC" "$ADDR")
 STARTBLOCK hyperevm $(find_deploy_block "$HYPEREVM_RPC" "$ADDR")
-STARTBLOCK robinhood $(find_deploy_block "$ROBINHOOD_RPC" "$ADDR")"
+STARTBLOCK robinhood $(find_deploy_block "$ROBINHOOD_RPC" "$ADDR")
+STARTBLOCK zerog $(find_deploy_block "$ZEROG_RPC" "$ADDR")"
 fi
 
 get() { printf '%s\n' "$OUT" | grep -aoE "STARTBLOCK $1 [0-9]+" | grep -aoE '[0-9]+$' | head -1; }
@@ -153,7 +155,7 @@ jq --arg addr "$ADDR" --argjson arb "$ARB" --argjson base "$BASE" --argjson flar
 # address on every supported network, replacing any earlier entries for it, so
 # every release ever cut keeps its own blocks and this one adds its own.
 RECORD="deployments/released-start-blocks.json"
-for net in arbitrum base flare polygon bsc base_sepolia ethereum hyperevm robinhood; do
+for net in arbitrum base flare polygon bsc base_sepolia ethereum hyperevm robinhood zerog; do
     [ -n "$(get "$net")" ] || { echo "missing start block for $net; finder output:" >&2; printf '%s\n' "$OUT" >&2; exit 1; }
 done
 printf '%s\n' "$OUT" | grep -aoE 'STARTBLOCK [a-z_]+ [0-9]+' | jq -R -s --arg addr "$ADDR" '

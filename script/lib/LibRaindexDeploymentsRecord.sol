@@ -99,8 +99,7 @@ library LibRaindexDeploymentsRecord {
     }
 
     /// The legacy table, then every released RaindexV6, then every released
-    /// RaindexV7. The released suites carry the networks each release is
-    /// declared on (`RaindexDeploySuites.narrowReleasedNetworks`).
+    /// RaindexV7.
     function deployments(Vm vm, DeploySuite[] memory v6Suites, DeploySuite[] memory v7Suites)
         internal
         view
