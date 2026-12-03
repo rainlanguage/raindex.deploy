@@ -9,20 +9,20 @@ import {SafeERC20} from "@openzeppelin-contracts-5.7.0/token/ERC20/utils/SafeERC
 import {ReentrancyGuard} from "@openzeppelin-contracts-5.7.0/utils/ReentrancyGuard.sol";
 import {IERC20Metadata} from "@openzeppelin-contracts-5.7.0/token/ERC20/extensions/IERC20Metadata.sol";
 
-import {LibContext} from "rainlang-0.2.42/src/lib/caller/LibContext.sol";
-import {LibBytecode} from "rainlang-0.2.42/src/lib/bytecode/LibBytecode.sol";
-import {LibInterpreterStateDataContract} from "rainlang-0.2.42/src/lib/state/LibInterpreterStateDataContract.sol";
+import {LibContext} from "rainlang-0.2.40/src/lib/caller/LibContext.sol";
+import {LibBytecode} from "rainlang-0.2.40/src/lib/bytecode/LibBytecode.sol";
+import {LibInterpreterStateDataContract} from "rainlang-0.2.40/src/lib/state/LibInterpreterStateDataContract.sol";
 import {
     SourceIndexV2,
     StateNamespace,
     IInterpreterV4,
     StackItem,
     EvalV4
-} from "rainlang-0.2.42/src/interface/IInterpreterV4.sol";
+} from "rainlang-0.2.40/src/interface/IInterpreterV4.sol";
 import {LibUint256Array} from "rain-solmem-0.1.28/src/lib/LibUint256Array.sol";
 import {LibUint256Matrix} from "rain-solmem-0.1.28/src/lib/LibUint256Matrix.sol";
-import {IInterpreterStoreV3} from "rainlang-0.2.42/src/interface/IInterpreterStoreV3.sol";
-import {LibNamespace} from "rainlang-0.2.42/src/lib/ns/LibNamespace.sol";
+import {IInterpreterStoreV3} from "rainlang-0.2.40/src/interface/IInterpreterStoreV3.sol";
+import {LibNamespace} from "rainlang-0.2.40/src/lib/ns/LibNamespace.sol";
 import {LibMeta} from "rain-metadata-0.1.46/src/lib/LibMeta.sol";
 import {IMetaV1_2} from "rain-metadata-0.1.46/src/interface/unstable/IMetaV1_2.sol";
 import {LibRaindex} from "../../lib/LibRaindex.sol";

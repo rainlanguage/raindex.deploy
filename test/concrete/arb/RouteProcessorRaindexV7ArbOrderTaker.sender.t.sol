@@ -20,7 +20,7 @@ import {LibDecimalFloat, Float} from "rain-math-float-0.3.13/src/lib/LibDecimalF
 import {
     TEST_INTERPRETER_ADDRESS,
     TEST_STORE_ADDRESS
-} from "rainlang-0.2.42/test/lib/deploy/LibTestInterpreterDeploy.sol";
+} from "rainlang-0.2.40/test/lib/deploy/LibTestInterpreterDeploy.sol";
 
 contract RouteProcessorRaindexV7ArbOrderTakerSenderTest is RouteProcessorRaindexV7ArbOrderTakerTest {
     /// forge-config: default.fuzz.runs = 100

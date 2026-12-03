@@ -16,4 +16,4 @@ rain-string-0.3.11/=dependencies/rain-string-0.3.11/
 rain-tofu-erc20-decimals-0.1.5/=dependencies/rain-tofu-erc20-decimals-0.1.5/
 rain-tofu-erc20-decimals-deploy-0.1.9/=dependencies/rain-tofu-erc20-decimals-deploy-0.1.9/
 raindex-interface-0.1.17/=dependencies/raindex-interface-0.1.17/
-rainlang-0.2.42/=dependencies/rainlang-0.2.42/
+rainlang-0.2.40/=dependencies/rainlang-0.2.40/
