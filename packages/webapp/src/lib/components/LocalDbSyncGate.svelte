@@ -39,17 +39,7 @@
 				(status) => status.raindexId.chainId === chainId && status.status === 'syncing'
 			)
 	);
-	$: failedChainIds = relevantChainIds.filter(
-		(chainId) =>
-			$networkStatuses.get(chainId)?.status === 'failure' ||
-			Array.from($raindexStatuses.values()).some(
-				(status) => status.raindexId.chainId === chainId && status.status === 'failure'
-			)
-	);
 	$: syncingNetworkNames = syncingChainIds.map(
-		(chainId) => getConfiguredNetworkName(chainId)
-	);
-	$: failedNetworkNames = failedChainIds.map(
 		(chainId) => getConfiguredNetworkName(chainId)
 	);
 	$: resolvedEmptyMessage =
@@ -92,41 +82,7 @@
 </script>
 
 {#if nonBlocking}
-	{#if syncingNetworkNames.length > 0}
-		<div
-			data-testid="local-db-syncing-notice"
-			class="mb-4 flex items-start gap-3 rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 dark:border-sky-900/70 dark:bg-sky-950/30"
-		>
-			<div
-				class="mt-0.5 h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-sky-200 border-t-sky-600 dark:border-sky-900 dark:border-t-sky-400"
-				aria-hidden="true"
-			></div>
-			<div>
-				<p class="text-sm font-medium text-gray-900 dark:text-gray-100">
-					Local database syncing: {formatNames(syncingNetworkNames)}
-				</p>
-				{#if $localDbSyncGate.status === 'syncing' && $localDbSyncGate.phaseMessage}
-					<p class="mt-0.5 text-sm text-sky-700 dark:text-sky-300">
-						{$localDbSyncGate.phaseMessage}
-					</p>
-				{/if}
-			</div>
-		</div>
-	{:else if failedNetworkNames.length > 0}
-		<div
-			data-testid="local-db-sync-failure-notice"
-			class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 dark:border-red-900/70 dark:bg-red-950/30"
-		>
-			<p class="text-sm font-medium text-gray-900 dark:text-gray-100">
-				Local database sync failed for {formatNames(failedNetworkNames)}
-			</p>
-			{#if $localDbSyncGate.status === 'failure' && $localDbSyncGate.error}
-				<p class="mt-1 text-sm text-red-700 dark:text-red-300">
-					{$localDbSyncGate.error}
-				</p>
-			{/if}
-		</div>
-	{/if}
+	<!-- Live sync progress is shown in the sidebar so the page layout never shifts. -->
 	<slot emptyMessage={resolvedEmptyMessage} />
 {:else if $localDbSyncGate.status === 'syncing'}
 	<div

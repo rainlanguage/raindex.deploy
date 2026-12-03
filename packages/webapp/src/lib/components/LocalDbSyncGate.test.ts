@@ -1,4 +1,5 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/svelte";
+import { tick } from "svelte";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import LocalDbSyncGate from "./LocalDbSyncGate.svelte";
 import {
@@ -23,7 +24,7 @@ describe("LocalDbSyncGate", () => {
   beforeEach(() => resetLocalDbStatus());
   afterEach(() => cleanup());
 
-  it("reports a new network sync after the initial sync is ready and dispatches completion", async () => {
+  it("keeps the page free of sync notices and dispatches completion when a sync finishes", async () => {
     updateNetworkStatus({
       chainId: 1,
       status: "active",
@@ -40,9 +41,8 @@ describe("LocalDbSyncGate", () => {
       schedulerState: "leader",
     });
 
-    expect(
-      await screen.findByText("Local database syncing: Robinhood"),
-    ).toBeInTheDocument();
+    await tick();
+    expect(screen.queryByTestId("local-db-syncing-notice")).toBeNull();
 
     updateNetworkStatus({
       chainId: 2020,
@@ -53,7 +53,7 @@ describe("LocalDbSyncGate", () => {
     await waitFor(() => expect(syncComplete).toHaveBeenCalledOnce());
   });
 
-  it("reports a new network failure after the initial sync is ready", async () => {
+  it("does not show an in-page notice when a network fails after the initial sync", async () => {
     updateNetworkStatus({
       chainId: 1,
       status: "active",
@@ -68,8 +68,7 @@ describe("LocalDbSyncGate", () => {
       error: "sync failed",
     });
 
-    expect(
-      await screen.findByText("Local database sync failed for Robinhood"),
-    ).toBeInTheDocument();
+    await tick();
+    expect(screen.queryByTestId("local-db-sync-failure-notice")).toBeNull();
   });
 });
