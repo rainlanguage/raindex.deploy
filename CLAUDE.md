@@ -45,9 +45,8 @@ changed artifacts or `git-clean` drifts red. Nothing is deployed.
    concurrently** — they share one deployer EOA and race the nonce; serialize
    dispatches. A `completed/failure` run still deployed if the log has
    `ONCHAIN EXECUTION COMPLETE & SUCCESSFUL` (only `--verify` failed). Every
-   released suite is required on every supported network: when a network joins
-   the catalogue, dispatch every released suite key (idempotent) before CI's
-   verify test can pass.
+   released suite is supported on every network and required on none: any
+   release key can be dispatched to a newly supported network (idempotent).
 2. One PR: bump `foundry.toml [external.package].version`, run
    `forge script ./script/Build.sol --sig 'cutRelease()'` (freezes `candidate/`
    as `src/generated/<tag>/`), and if RaindexV7 moved run

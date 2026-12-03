@@ -1,7 +1,8 @@
 @openzeppelin-contracts-5.7.0/=dependencies/@openzeppelin-contracts-5.7.0/
 forge-std-1.17.0/=dependencies/forge-std-1.17.0/
 rain-deploy-0.1.47/=dependencies/rain-deploy-0.1.47/
-rain-extrospection-0.1.31/=dependencies/rain-extrospection-0.1.31/
+rain-extrospection-0.1.33/=dependencies/rain-extrospection-0.1.33/
+rain-extrospection-0.1.33/=dependencies/rain-extrospection-0.1.33/
 rain-intorastring-0.1.5/=dependencies/rain-intorastring-0.1.5/
 rain-lib-memkv-0.2.0/=dependencies/rain-lib-memkv-0.2.0/
 rain-lib-typecast-0.1.4/=dependencies/rain-lib-typecast-0.1.4/

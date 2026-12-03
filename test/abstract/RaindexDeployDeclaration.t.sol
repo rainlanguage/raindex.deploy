@@ -44,9 +44,10 @@ contract RaindexDeployDeclarationTest is RaindexDeploySuites, RainDeployVerifyDe
         return false;
     }
 
-    /// Every released suite is required on every supported network, `zerog`
-    /// included: no release keeps a narrower roster than the catalogue.
-    function testEveryReleaseIsRequiredOnEverySupportedNetwork() external pure {
+    /// Every released suite is declared on every supported network, `zerog`
+    /// included, so any can be dispatched there: no release keeps a narrower
+    /// roster than the catalogue.
+    function testEveryReleaseIsDeployableOnEverySupportedNetwork() external view {
         DeployDeclaration memory d = declaration();
         string[] memory supported = LibRainDeploy.supportedNetworks();
         assertTrue(holds(supported, LibRainDeploy.ZEROG));

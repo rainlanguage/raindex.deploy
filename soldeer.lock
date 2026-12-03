@@ -21,10 +21,10 @@ integrity = "4ea80415debbb23d385f3d842d4b610613b115125aa3d9516f25e9c63e2b1b48"
 
 [[dependencies]]
 name = "rain-extrospection"
-version = "0.1.31"
-url = "https://soldeer-revisions.s3.amazonaws.com/rain-extrospection/0_1_31_18-11-2026_20:54:33_rain.zip"
-checksum = "6f1c533ac442ba8d6182dae2a5454bbb2edb2e5af197187b101ddaa7594ddec9"
-integrity = "4461fd2a06e375ef893fdf8d61df431a0cb69bd6c7a2d8ab51c42c2a7480d9c0"
+version = "0.1.33"
+url = "https://soldeer-revisions.s3.amazonaws.com/rain-extrospection/0_1_33_19-11-2026_18:18:58_rain.zip"
+checksum = "a0fb041238a293ce168d0578c9683fc76c19c292ce20904680cf6075064cadd6"
+integrity = "cc5984c67cf1b096bb4b8337b8b65e8604646c676d063cad791ab69106272b3b"
 
 [[dependencies]]
 name = "rain-intorastring"
