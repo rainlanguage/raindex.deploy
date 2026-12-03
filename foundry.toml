@@ -72,11 +72,6 @@ fs_permissions = [
 remappings = [
   # Custom remap so @openzeppelin packages' own internal imports resolve.
   "@openzeppelin/contracts/=dependencies/@openzeppelin-contracts-5.7.0/",
-  # rainlang 0.2.40's test `OpTest` (the sub-parser tests inherit it) imports
-  # `rain-deploy-0.1.37/` for `etchZoltuFactory` and `deployZoltu`, which 0.1.47
-  # still serves. Remove this once raindex.deploy pins a rainlang that pins
-  # rain-deploy 0.1.47.
-  "rain-deploy-0.1.37/=dependencies/rain-deploy-0.1.47/",
 ]
 
 [dependencies]
@@ -84,10 +79,10 @@ forge-std = "1.17.0"
 "@openzeppelin-contracts" = "5.7.0"
 # rainlanguage/rain.interpreter was renamed to rainlanguage/rainlang;
 # its Soldeer registry name follows.
-rainlang = "0.2.40"
+rainlang = "0.2.42"
 # rainlanguage/rain.raindex.interface was renamed to
 # rainlanguage/raindex.interface; Soldeer registry name follows.
-raindex-interface = "0.1.17"
+raindex-interface = "0.1.18"
 rain-metadata = "0.1.46"
 # The MetaBoard split out of `rain.metadata` into its own deploy repo. The
 # deploy pin lives there now; `rain-metadata` keeps the interfaces and libs.
