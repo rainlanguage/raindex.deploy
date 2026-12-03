@@ -112,10 +112,10 @@ integrity = "7d672c59bfb996265ddb7bbb1f7b4ba91abd26980d291645ca682d8b72ef929d"
 
 [[dependencies]]
 name = "rain-tofu-erc20-decimals-deploy"
-version = "0.1.9"
-url = "https://soldeer-revisions.s3.amazonaws.com/rain-tofu-erc20-decimals-deploy/0_1_9_19-11-2026_15:43:02_rain.tofu.erc20-decimals.zip"
-checksum = "a6894e976e28a2365540d4aa02e1674231d514f630277355658985f885db6618"
-integrity = "38fcf2852a2c022459ff5603df26d0a7e1e250939205be28cdbe30f8c739412a"
+version = "0.1.10"
+url = "https://soldeer-revisions.s3.amazonaws.com/rain-tofu-erc20-decimals-deploy/0_1_10_02-12-2026_17:40:06_rain.tofu.erc20-decimals.zip"
+checksum = "54c4d3fc86ad8b5195778e32db3df7fa8e2559298907657e0a2c3818c41a8dad"
+integrity = "d67a0a13e7111af7f350bb98d7b66845e02cc814765cf4cf1180a5de3a8929de"
 
 [[dependencies]]
 name = "raindex-interface"
