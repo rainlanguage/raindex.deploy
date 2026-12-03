@@ -156,5 +156,6 @@
   {"network": "flare", "address": "0x91b95120D085Aa99C05167f3767eB63460c1dCaC", "interfaceVersion": 7, "startBlock": 73060354},
   {"network": "hyperevm", "address": "0x91b95120D085Aa99C05167f3767eB63460c1dCaC", "interfaceVersion": 7, "startBlock": 49621826},
   {"network": "polygon", "address": "0x91b95120D085Aa99C05167f3767eB63460c1dCaC", "interfaceVersion": 7, "startBlock": 96239809},
-  {"network": "robinhood", "address": "0x91b95120D085Aa99C05167f3767eB63460c1dCaC", "interfaceVersion": 7, "startBlock": 98870822}
+  {"network": "robinhood", "address": "0x91b95120D085Aa99C05167f3767eB63460c1dCaC", "interfaceVersion": 7, "startBlock": 98870822},
+  {"network": "zerog", "address": "0x91b95120D085Aa99C05167f3767eB63460c1dCaC", "interfaceVersion": 7, "startBlock": 52122271}
 ]

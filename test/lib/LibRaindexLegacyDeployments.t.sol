@@ -3,27 +3,24 @@
 pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
-import {DeploySuite} from "rain-deploy-0.1.38/src/abstract/RainDeploySuitesBase.sol";
-import {LibRainDeploy} from "rain-deploy-0.1.38/src/lib/LibRainDeploy.sol";
+import {DeploySuite} from "rain-deploy-0.1.47/src/abstract/RainDeploySuitesBase.sol";
+import {LibRainDeploy} from "rain-deploy-0.1.47/src/lib/LibRainDeploy.sol";
 import {LibRaindexLegacyDeployments, RaindexDeployment} from "../../src/lib/LibRaindexLegacyDeployments.sol";
 import {LibReleasedSuites} from "../../src/lib/LibReleasedSuites.sol";
 import {LibRaindexV6Released} from "../../src/lib/LibRaindexV6Released.sol";
 import {LibRaindexV7Released} from "../../src/lib/LibRaindexV7Released.sol";
 import {LibRaindexV7StartBlock} from "../../src/lib/deploy/LibRaindexV7StartBlock.sol";
-import {RaindexDeploySuites} from "../../src/abstract/RaindexDeploySuites.sol";
 import {
     LibRaindexDeploymentsRecord,
     ReleasedStartBlock,
     NoReleasedStartBlock
 } from "../../script/lib/LibRaindexDeploymentsRecord.sol";
 
-contract LibRaindexLegacyDeploymentsTest is Test, RaindexDeploySuites {
-    /// The composed record, from the releases narrowed to their declared networks.
+contract LibRaindexLegacyDeploymentsTest is Test {
+    /// The composed record of every release.
     function composedRecords() internal view returns (RaindexDeployment[] memory) {
         return LibRaindexDeploymentsRecord.deployments(
-            vm,
-            narrowReleasedNetworks(LibRaindexV6Released.releasedSuites()),
-            narrowReleasedNetworks(LibRaindexV7Released.releasedSuites())
+            vm, LibRaindexV6Released.releasedSuites(), LibRaindexV7Released.releasedSuites()
         );
     }
 
@@ -140,28 +137,13 @@ contract LibRaindexLegacyDeploymentsTest is Test, RaindexDeploySuites {
     /// release whose blocks were not recorded fails here, naming the gap.
     function testDeploymentsIncludeEveryReleasedRaindex() external view {
         RaindexDeployment[] memory records = composedRecords();
-        DeploySuite[] memory v6 = narrowReleasedNetworks(LibRaindexV6Released.releasedSuites());
-        DeploySuite[] memory v7 = narrowReleasedNetworks(LibRaindexV7Released.releasedSuites());
+        DeploySuite[] memory v6 = LibRaindexV6Released.releasedSuites();
+        DeploySuite[] memory v7 = LibRaindexV7Released.releasedSuites();
         for (uint256 i = 0; i < v6.length; i++) {
             assertRecordedOnDeclared(records, v6[i], 6);
         }
         for (uint256 i = 0; i < v7.length; i++) {
             assertRecordedOnDeclared(records, v7[i], 7);
-        }
-    }
-
-    /// Composed: 0G runs RaindexV6 and no RaindexV7, so the record has the V6
-    /// release on `zerog` and no V7 release there.
-    function testDeploymentsOnZerogAreV6Only() external view {
-        RaindexDeployment[] memory records = composedRecords();
-        DeploySuite[] memory v6 = LibRaindexV6Released.releasedSuites();
-        DeploySuite[] memory v7 = LibRaindexV7Released.releasedSuites();
-        assertEq(rowFor(records, LibRainDeploy.ZEROG, v6[v6.length - 1].storedDeployedAddress).interfaceVersion, 6);
-        for (uint256 i = 0; i < records.length; i++) {
-            if (!same(records[i].network, LibRainDeploy.ZEROG)) continue;
-            for (uint256 j = 0; j < v7.length; j++) {
-                assertNotEq(records[i].deployedAddress, v7[j].storedDeployedAddress, v7[j].suite);
-            }
         }
     }
 

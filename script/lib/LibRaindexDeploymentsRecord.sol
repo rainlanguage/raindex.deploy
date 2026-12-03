@@ -3,8 +3,8 @@
 pragma solidity ^0.8.25;
 
 import {Vm} from "forge-std-1.17.0/src/Vm.sol";
-import {DeploySuite} from "rain-deploy-0.1.38/src/abstract/RainDeploySuitesBase.sol";
-import {LibRainDeploy} from "rain-deploy-0.1.38/src/lib/LibRainDeploy.sol";
+import {DeploySuite} from "rain-deploy-0.1.47/src/abstract/RainDeploySuitesBase.sol";
+import {LibRainDeploy} from "rain-deploy-0.1.47/src/lib/LibRainDeploy.sol";
 import {LibRaindexLegacyDeployments, RaindexDeployment} from "../../src/lib/LibRaindexLegacyDeployments.sol";
 
 // Where the released raindexes' first blocks are recorded, one entry per
@@ -99,8 +99,7 @@ library LibRaindexDeploymentsRecord {
     }
 
     /// The legacy table, then every released RaindexV6, then every released
-    /// RaindexV7. The released suites carry the networks each release is
-    /// declared on (`RaindexDeploySuites.narrowReleasedNetworks`).
+    /// RaindexV7.
     function deployments(Vm vm, DeploySuite[] memory v6Suites, DeploySuite[] memory v7Suites)
         internal
         view

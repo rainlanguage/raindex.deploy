@@ -4,7 +4,7 @@ pragma solidity =0.8.25;
 
 import {Build, GeneratedContract, RetiredContract} from "script/Build.sol";
 import {DeployCandidate} from "src/abstract/RainDeploySuitesBase.sol";
-import {DeployDeclaration} from "rain-deploy-0.1.38/src/abstract/RainDeploySuitesBase.sol";
+import {DeployDeclaration} from "rain-deploy-0.1.47/src/abstract/RainDeploySuitesBase.sol";
 
 /// @title BuildHarness
 /// @notice An external seam onto the internal declarations `BuildTest`
@@ -17,13 +17,13 @@ import {DeployDeclaration} from "rain-deploy-0.1.38/src/abstract/RainDeploySuite
 contract BuildHarness is Build {
     /// The generator's list.
     /// @return The generated contracts.
-    function externalGeneratedContracts() external pure returns (GeneratedContract[] memory) {
+    function externalGeneratedContracts() external view returns (GeneratedContract[] memory) {
         return generatedContracts(declaration());
     }
 
     /// The names a release cut from this script freezes.
     /// @return The snapshot contract names.
-    function externalSnapshotContractNames() external pure returns (string[] memory) {
+    function externalSnapshotContractNames() external view returns (string[] memory) {
         return snapshotContractNames(generatedContracts(declaration()));
     }
 
@@ -42,7 +42,7 @@ contract BuildHarness is Build {
     /// The deploy declaration's list, through the same guarded reader every
     /// other consumer of the declaration uses.
     /// @return The declared candidates.
-    function externalCandidateSuites() external pure returns (DeployCandidate[] memory) {
+    function externalCandidateSuites() external view returns (DeployCandidate[] memory) {
         return checkedCandidateSuites(declaration());
     }
 
