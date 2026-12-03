@@ -84,7 +84,7 @@ forge-std = "1.17.0"
 "@openzeppelin-contracts" = "5.7.0"
 # rainlanguage/rain.interpreter was renamed to rainlanguage/rainlang;
 # its Soldeer registry name follows.
-rainlang = "0.2.40"
+rainlang = "0.2.42"
 # rainlanguage/rain.raindex.interface was renamed to
 # rainlanguage/raindex.interface; Soldeer registry name follows.
 raindex-interface = "0.1.17"
@@ -99,7 +99,7 @@ rain-math-float = "0.3.13"
 rain-math-float-deploy = "0.1.13"
 rain-tofu-erc20-decimals = "0.1.5"
 rain-tofu-erc20-decimals-deploy = "0.1.9"
-rain-deploy = "0.1.38"
+rain-deploy = "0.1.47"
 rain-extrospection = "0.1.31"
 rain-lib-typecast = "0.1.4"
 rain-math-binary = "0.1.4"

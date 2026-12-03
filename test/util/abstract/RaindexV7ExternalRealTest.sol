@@ -5,8 +5,8 @@ pragma solidity =0.8.25;
 import {Test, Vm, console2} from "forge-std-1.17.0/src/Test.sol";
 import {REVERTING_MOCK_BYTECODE} from "test/util/lib/LibTestConstants.sol";
 import {IRaindexV7Stub} from "test/util/abstract/IRaindexV7Stub.sol";
-import {IInterpreterStoreV3} from "rainlang-0.2.40/src/interface/IInterpreterStoreV3.sol";
-import {IParserV2} from "rainlang-0.2.40/src/interface/IParserV2.sol";
+import {IInterpreterStoreV3} from "rainlang-0.2.42/src/interface/IInterpreterStoreV3.sol";
+import {IParserV2} from "rainlang-0.2.42/src/interface/IParserV2.sol";
 import {
     IRaindexV7,
     IInterpreterV4,
@@ -25,8 +25,8 @@ import {
     TEST_STORE_ADDRESS,
     TEST_COMPILER_ADDRESS,
     TEST_PARSER_ADDRESS
-} from "rainlang-0.2.40/test/lib/deploy/LibTestInterpreterDeploy.sol";
-import {LibRainDeploy} from "rain-deploy-0.1.38/src/lib/LibRainDeploy.sol";
+} from "rainlang-0.2.42/test/lib/deploy/LibTestInterpreterDeploy.sol";
+import {LibRainDeploy} from "rain-deploy-0.1.47/src/lib/LibRainDeploy.sol";
 import {
     CREATION_CODE as DECIMAL_FLOAT_CREATION_CODE
 } from "rain-math-float-deploy-0.1.13/src/generated/0_1_5/DecimalFloat.sol";

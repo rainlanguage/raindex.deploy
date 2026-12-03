@@ -5,11 +5,11 @@ pragma solidity ^0.8.19;
 import {META_MAGIC_NUMBER_V1} from "rain-metadata-0.1.46/src/lib/LibMeta.sol";
 import {LibOrder} from "../../../src/lib/LibOrder.sol";
 import {OrderConfigV4, OrderV4, IOV2} from "raindex-interface-0.1.17/src/interface/IRaindexV7.sol";
-import {IInterpreterV4, SourceIndexV2} from "rainlang-0.2.40/src/interface/IInterpreterV4.sol";
-import {IInterpreterStoreV3} from "rainlang-0.2.40/src/interface/IInterpreterStoreV3.sol";
-import {EvaluableV4} from "rainlang-0.2.40/src/interface/IInterpreterCallerV5.sol";
+import {IInterpreterV4, SourceIndexV2} from "rainlang-0.2.42/src/interface/IInterpreterV4.sol";
+import {IInterpreterStoreV3} from "rainlang-0.2.42/src/interface/IInterpreterStoreV3.sol";
+import {EvaluableV4} from "rainlang-0.2.42/src/interface/IInterpreterCallerV5.sol";
 import {HANDLE_IO_ENTRYPOINT} from "../../../src/constant/OrderEntrypoints.sol";
-import {LibBytecode} from "rainlang-0.2.40/src/lib/bytecode/LibBytecode.sol";
+import {LibBytecode} from "rainlang-0.2.42/src/lib/bytecode/LibBytecode.sol";
 
 library LibTestAddOrder {
     /// Serialized parser (parse2) output for "_ _:1e18 1e18;:;": the
